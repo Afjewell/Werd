@@ -1,0 +1,17 @@
+name: Test
+on:
+  push:
+    branches: [ main ]
+jobs:
+  unit_tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Build project
+        run: make
+      - name: Run tests
+        run: ./WerdTest
+      - name: Gcov report
+        run: gcov -rbc Werd.cpp && cat Werd.cpp.gcov
